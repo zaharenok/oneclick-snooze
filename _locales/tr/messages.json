@@ -340,5 +340,20 @@
   },
   "dash_autoNext": {
     "message": "sonraki kontrol $1"
+  },
+  "edit_repeat": {
+    "message": "Tekrarla"
+  },
+  "repeat_none": {
+    "message": "Asla"
+  },
+  "repeat_daily": {
+    "message": "Her gün"
+  },
+  "repeat_weekdays": {
+    "message": "Hafta içi"
+  },
+  "repeat_weekly": {
+    "message": "Haftalık"
   }
 }

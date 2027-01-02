@@ -340,5 +340,20 @@
   },
   "dash_autoNext": {
     "message": "次のチェック $1"
+  },
+  "edit_repeat": {
+    "message": "繰り返し"
+  },
+  "repeat_none": {
+    "message": "なし"
+  },
+  "repeat_daily": {
+    "message": "毎日"
+  },
+  "repeat_weekdays": {
+    "message": "平日"
+  },
+  "repeat_weekly": {
+    "message": "毎週"
   }
 }

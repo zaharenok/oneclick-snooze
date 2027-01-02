@@ -340,5 +340,20 @@
   },
   "dash_autoNext": {
     "message": "pemeriksaan berikutnya $1"
+  },
+  "edit_repeat": {
+    "message": "Ulangi"
+  },
+  "repeat_none": {
+    "message": "Tidak pernah"
+  },
+  "repeat_daily": {
+    "message": "Harian"
+  },
+  "repeat_weekdays": {
+    "message": "Hari kerja"
+  },
+  "repeat_weekly": {
+    "message": "Mingguan"
   }
 }

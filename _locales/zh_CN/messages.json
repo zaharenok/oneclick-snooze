@@ -340,5 +340,20 @@
   },
   "dash_autoNext": {
     "message": "下次检查 $1"
+  },
+  "edit_repeat": {
+    "message": "重复"
+  },
+  "repeat_none": {
+    "message": "不重复"
+  },
+  "repeat_daily": {
+    "message": "每天"
+  },
+  "repeat_weekdays": {
+    "message": "工作日"
+  },
+  "repeat_weekly": {
+    "message": "每周"
   }
 }

@@ -340,5 +340,20 @@
   },
   "dash_autoNext": {
     "message": "prossimo controllo alle $1"
+  },
+  "edit_repeat": {
+    "message": "Ripeti"
+  },
+  "repeat_none": {
+    "message": "Mai"
+  },
+  "repeat_daily": {
+    "message": "Tutti i giorni"
+  },
+  "repeat_weekdays": {
+    "message": "Giorni feriali"
+  },
+  "repeat_weekly": {
+    "message": "Settimanalmente"
   }
 }

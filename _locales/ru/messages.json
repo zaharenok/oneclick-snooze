@@ -340,5 +340,20 @@
   },
   "dash_autoNext": {
     "message": "проверка в $1"
+  },
+  "edit_repeat": {
+    "message": "Повтор"
+  },
+  "repeat_none": {
+    "message": "Никогда"
+  },
+  "repeat_daily": {
+    "message": "Ежедневно"
+  },
+  "repeat_weekdays": {
+    "message": "По будням"
+  },
+  "repeat_weekly": {
+    "message": "Еженедельно"
   }
 }

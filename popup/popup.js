@@ -398,6 +398,13 @@ async function snoozeTab(preset) {
   });
 }
 
+// Literal locale keys per repeat mode (check-locales guards literal references only)
+const REPEAT_I18N = {
+  daily: 'repeat_daily',
+  weekdays: 'repeat_weekdays',
+  weekly: 'repeat_weekly'
+};
+
 function renderSnoozedTabs() {
   chrome.storage.local.get('snoozedTabs', (result) => {
     const snoozedTabs = result.snoozedTabs || [];
@@ -444,6 +451,7 @@ function renderSnoozedTabs() {
         <div class="tab-info">
           <div class="tab-title" title="${tab.title}">${truncate(tab.title, 40)}</div>
           <div class="tab-domain">${getDomain(tab.url)}</div>
+          ${!tab.isCompleted && REPEAT_I18N[tab.repeat] ? `<span class="repeat-badge" title="${i18n.get('edit_repeat')}">🔁 ${i18n.get(REPEAT_I18N[tab.repeat])}</span>` : ''}
         </div>
         ${tab.isCompleted
           ? `<div class="tab-countdown completed">${i18n.get('status.opened')}</div>`
@@ -527,6 +535,10 @@ function openEditModal(tabId) {
     // Update date display
     updateEditDateDisplay(tab.scheduledTime);
 
+    // Restore the repeat mode of the record being edited
+    const repeatSelect = document.getElementById('repeat-select');
+    if (repeatSelect) repeatSelect.value = tab.repeat || 'none';
+
     // Set date if it's not today
     const today = new Date();
     today.setHours(0, 0, 0, 0);
@@ -560,11 +572,12 @@ function saveTabEdit() {
   // Update date display before saving
   updateEditDateDisplay(newTime);
 
-  updateTabSchedule(editingTabId, newTime, null);
+  const repeat = document.getElementById('repeat-select')?.value || 'none';
+  updateTabSchedule(editingTabId, newTime, null, repeat);
   closeEditModal();
 }
 
-function updateTabSchedule(tabId, newTime, preset) {
+function updateTabSchedule(tabId, newTime, preset, repeat) {
   // Check if this is the current tab being edited
   chrome.storage.local.get('snoozedTabs', (result) => {
     const snoozedTabs = result.snoozedTabs || [];
@@ -586,7 +599,8 @@ function updateTabSchedule(tabId, newTime, preset) {
             createdTime: Date.now(),
             preset: preset || 'custom',
             presetLabel: preset ? formatPresetLabel(preset) : i18n.get('preset.custom'),
-            status: 'active'
+            status: 'active',
+            ...(repeat && repeat !== 'none' ? { repeat } : {})
           };
 
           // Same-slot queue for custom/pick-date times landing on an occupied slot
@@ -609,6 +623,11 @@ function updateTabSchedule(tabId, newTime, preset) {
       chrome.alarms.clear(`snooze_${tabId}`);
 
       snoozedTabs[tabIndex].scheduledTime = staggerScheduledTime(newTime, snoozedTabs, tabId);
+      if (repeat && repeat !== 'none') {
+        snoozedTabs[tabIndex].repeat = repeat;
+      } else {
+        delete snoozedTabs[tabIndex].repeat;
+      }
       if (preset) {
         snoozedTabs[tabIndex].preset = preset;
         const presetConfig = currentSettings.presets.find(p => p.id === preset);
@@ -633,10 +652,28 @@ function openTabNow(tabId, url) {
 
   chrome.storage.local.get('snoozedTabs', (result) => {
     const snoozedTabs = result.snoozedTabs || [];
+    const tab = snoozedTabs.find(t => t.id === tabId);
+    // Recurring snooze: manual «Open Now» behaves like a restore — jump to next occurrence
+    const nextRepeatTime = tab && tab.repeat
+      ? advanceRepeatTime(tab.scheduledTime, tab.repeat, Date.now())
+      : null;
+
     chrome.alarms.clear(`snooze_${tabId}`);
 
-    const updated = snoozedTabs.filter(t => t.id !== tabId);
+    let updated;
+    if (nextRepeatTime) {
+      updated = snoozedTabs.map(t =>
+        t.id === tabId
+          ? { ...t, scheduledTime: nextRepeatTime, lastRestoredAt: Date.now() }
+          : t
+      );
+    } else {
+      updated = snoozedTabs.filter(t => t.id !== tabId);
+    }
     chrome.storage.local.set({ snoozedTabs: updated }, () => {
+      if (nextRepeatTime) {
+        chrome.alarms.create(`snooze_${tabId}`, { when: nextRepeatTime });
+      }
       updateAllNavCounts();
       renderSnoozedTabs();
     });

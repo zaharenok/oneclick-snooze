@@ -340,5 +340,20 @@
   },
   "dash_autoNext": {
     "message": "Prüfung um $1"
+  },
+  "edit_repeat": {
+    "message": "Wiederholen"
+  },
+  "repeat_none": {
+    "message": "Nie"
+  },
+  "repeat_daily": {
+    "message": "Täglich"
+  },
+  "repeat_weekdays": {
+    "message": "Werktags"
+  },
+  "repeat_weekly": {
+    "message": "Wöchentlich"
   }
 }

@@ -454,5 +454,25 @@
   "dash_autoNext": {
     "message": "next check $1",
     "description": "Dashboard auto snooze strip: when the next automatic check runs. $1 is a formatted clock time like 14:05."
+  },
+  "edit_repeat": {
+    "message": "Repeat",
+    "description": "Label for the repeat selector in the edit modal"
+  },
+  "repeat_none": {
+    "message": "Never",
+    "description": "Repeat option: no repetition"
+  },
+  "repeat_daily": {
+    "message": "Daily",
+    "description": "Repeat option: every day"
+  },
+  "repeat_weekdays": {
+    "message": "Weekdays",
+    "description": "Repeat option: Monday to Friday"
+  },
+  "repeat_weekly": {
+    "message": "Weekly",
+    "description": "Repeat option: every week same weekday"
   }
 }

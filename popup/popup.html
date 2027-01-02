@@ -177,6 +177,15 @@
               <label data-i18n="edit.orPickDate">Or pick date</label>
               <input type="date" id="custom-date">
             </div>
+            <div class="date-input-group">
+              <label for="repeat-select" data-i18n="edit_repeat">Repeat</label>
+              <select id="repeat-select">
+                <option value="none" data-i18n="repeat_none">Never</option>
+                <option value="daily" data-i18n="repeat_daily">Daily</option>
+                <option value="weekdays" data-i18n="repeat_weekdays">Weekdays</option>
+                <option value="weekly" data-i18n="repeat_weekly">Weekly</option>
+              </select>
+            </div>
           </div>
         </div>
 
@@ -244,6 +253,7 @@
   <script src="locales.js"></script>
   <script src="sounds.js"></script>
   <script src="../lib/queueStagger.js"></script>
+  <script src="../lib/repeat.js"></script>
   <script src="popup.js"></script>
 </body>
 </html>

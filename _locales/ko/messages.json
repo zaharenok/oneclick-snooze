@@ -340,5 +340,20 @@
   },
   "dash_autoNext": {
     "message": "다음 확인 $1"
+  },
+  "edit_repeat": {
+    "message": "반복"
+  },
+  "repeat_none": {
+    "message": "없음"
+  },
+  "repeat_daily": {
+    "message": "매일"
+  },
+  "repeat_weekdays": {
+    "message": "평일"
+  },
+  "repeat_weekly": {
+    "message": "매주"
   }
 }

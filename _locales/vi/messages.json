@@ -340,5 +340,20 @@
   },
   "dash_autoNext": {
     "message": "kiểm tra lúc $1"
+  },
+  "edit_repeat": {
+    "message": "Lặp lại"
+  },
+  "repeat_none": {
+    "message": "Không"
+  },
+  "repeat_daily": {
+    "message": "Hằng ngày"
+  },
+  "repeat_weekdays": {
+    "message": "Ngày thường"
+  },
+  "repeat_weekly": {
+    "message": "Hằng tuần"
   }
 }

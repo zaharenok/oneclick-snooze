@@ -1,6 +1,6 @@
 // Service worker for handling alarm events and tab restoration
 
-importScripts('alarmManager.js', '../lib/messages.js', '../lib/queueStagger.js');
+importScripts('alarmManager.js', '../lib/messages.js', '../lib/queueStagger.js', '../lib/repeat.js');
 
 // Cached localized messages for the desktop notification (stored choice > browser locale).
 let _bgMessages = null;
@@ -33,11 +33,23 @@ async function restoreOverdueTabs(options = {}) {
       const due = AlarmManager.selectNextDueTab(snoozedTabs, Date.now());
       if (!due) break;
 
-      // Mark expired BEFORE opening — persisted, survives SW crash; next catch-up retries the rest
-      const updated = snoozedTabs.map(t =>
-        t.id === due.id ? { ...t, status: 'expired', completedAt: Date.now() } : t
-      );
+      // Recurring snooze: stay active, jump to the next occurrence (must be persisted
+      // BEFORE opening, same crash-safety invariant as the one-shot path below)
+      const nextRepeatTime = due.repeat
+        ? advanceRepeatTime(due.scheduledTime, due.repeat, Date.now())
+        : null;
+      const updated = snoozedTabs.map(t => {
+        if (t.id !== due.id) return t;
+        if (nextRepeatTime) {
+          return { ...t, scheduledTime: nextRepeatTime, lastRestoredAt: Date.now() };
+        }
+        return { ...t, status: 'expired', completedAt: Date.now() };
+      });
       await chrome.storage.local.set({ snoozedTabs: updated });
+      // Re-arm the individual alarm for the next occurrence (one-shot path never re-arms)
+      if (nextRepeatTime) {
+        chrome.alarms.create(`snooze_${due.id}`, { when: nextRepeatTime });
+      }
 
       try {
         await chrome.tabs.create({ url: due.url, active: focusRestored });

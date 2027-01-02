@@ -340,5 +340,20 @@
   },
   "dash_autoNext": {
     "message": "controle om $1"
+  },
+  "edit_repeat": {
+    "message": "Herhalen"
+  },
+  "repeat_none": {
+    "message": "Nooit"
+  },
+  "repeat_daily": {
+    "message": "Dagelijks"
+  },
+  "repeat_weekdays": {
+    "message": "Weekdagen"
+  },
+  "repeat_weekly": {
+    "message": "Wekelijks"
   }
 }

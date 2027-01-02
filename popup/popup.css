@@ -1191,11 +1191,28 @@ body {
 }
 
 .time-input-group input[type="number"],
-.date-input-group input[type="date"] {
+.date-input-group input[type="date"],
+.date-input-group select {
   padding: 6px 10px;
   border: 1px solid #dee2e6;
   border-radius: 4px;
   font-size: 13px;
+  background: #fff;
+}
+
+.repeat-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  margin-top: 2px;
+  padding: 1px 6px;
+  font-size: 10px;
+  font-weight: 600;
+  color: #1971c2;
+  background: #e7f5ff;
+  border: 1px solid #74c0fc;
+  border-radius: 8px;
+  width: fit-content;
 }
 
 .time-input-group input[type="number"] {
